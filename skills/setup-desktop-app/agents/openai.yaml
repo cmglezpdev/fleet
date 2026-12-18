@@ -1,0 +1,6 @@
+interface:
+  display_name: 'Set up a desktop app'
+  short_description: 'Signing, release-please, CI, install and updates for a macOS app, one PR per step'
+  default_prompt: 'Use $setup-desktop-app to set up this desktop app.'
+policy:
+  allow_implicit_invocation: false
