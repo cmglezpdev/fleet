@@ -6,6 +6,7 @@ Skills I run by hand in Claude Code, Codex and other agents. They are prompts, s
 | --- | --- |
 | [`agent-text-audit`](skills/agent-text-audit/SKILL.md) | Turns agent-facing prose (AGENTS.md, skills, rules) into lints, types and tests, then runs a blinded ablation eval to keep only the text that earns its context. |
 | [`shadcn-audit`](skills/shadcn-audit/SKILL.md) | Two independent reviewers find hand-made UI that a shadcn/ui component should replace. Project specifics go in the project's `.agents/shadcn-audit.md`. |
+| [`setup-desktop-app`](skills/setup-desktop-app/SKILL.md) | Walks a macOS desktop app (Electron or Tauri) through toolchain, CI, self-signed signing, release-please, install script and auto-update, one PR per step. |
 
 ## Install
 
