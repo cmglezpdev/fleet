@@ -4,13 +4,13 @@ Skills I run by hand in Claude Code, Codex and other agents. They are prompts, s
 
 | Skill | What it does |
 | --- | --- |
-| [`agent-text-audit`](skills/agent-text-audit/SKILL.md) | Turns agent-facing prose (AGENTS.md, skills, rules) into lints, types and tests, then runs a blinded ablation eval to keep only the text that earns its context. |
+| [`agent-text-audit`](skills/agent-text-audit/SKILL.md) | Cuts the text agents pile up (AGENTS.md, skills, docs, code comments): what a machine can check becomes lints, types and tests, and a blinded ablation eval decides what else stays. |
 | [`shadcn-audit`](skills/shadcn-audit/SKILL.md) | Two independent reviewers find hand-made UI that a shadcn/ui component should replace. Project specifics go in the project's `.agents/shadcn-audit.md`. |
 
 ## Install
 
 ```sh
-npx skills@latest add cmglezpdev/fleet
+npx skills@latest add cmglezpdev/fleet -g
 ```
 
 Or clone and link, so edits in the clone show up everywhere:

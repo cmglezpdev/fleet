@@ -12,7 +12,7 @@ for dir in skills/*/; do
   [ -f "$skill" ] || { err "missing SKILL.md"; continue; }
   front=$(awk 'NR==1 && /^---$/ {on=1; next} on && /^---$/ {exit} on' "$skill")
   grep -qx "name: $name" <<<"$front" || err "frontmatter name must be '$name'"
-  grep -q '^description: .' <<<"$front" || err "frontmatter needs a description"
+  grep -q '^description: "Manual only\. ' <<<"$front" || err "description must start with 'Manual only.'"
   grep -qx 'disable-model-invocation: true' <<<"$front" || err "frontmatter needs 'disable-model-invocation: true'"
   [ -f "$yaml" ] && grep -q '^  allow_implicit_invocation: false$' "$yaml" \
     || err "agents/openai.yaml needs 'policy: allow_implicit_invocation: false'"
