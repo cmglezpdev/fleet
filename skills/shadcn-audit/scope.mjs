@@ -129,7 +129,7 @@ for (const project of projects) {
   const blocks = [];
   let size = Infinity;
   for (const file of list) {
-    const count = readFileSync(file, 'utf8').split('\n').length;
+    const count = readFileSync(file, 'utf8').trimEnd().split('\n').length;
     if (size + count > BLOCK_LINES) {
       blocks.push([]);
       size = 0;

@@ -11,7 +11,7 @@ Agents rebuild components that shadcn/ui already has, and write colours by hand.
 
 The report must hold no false positives: every finding in it comes from lint, from two independent reviewers, or from one reviewer whose evidence you checked.
 
-You orchestrate. Do not read the audited files yourself, except the lines a single reviewer cites (step 4). Do not edit files before the user replies to the report.
+You orchestrate. Do not audit the files yourself. Read only what you need to check a finding or to choose its fix (step 4). Do not edit files before the user replies to the report.
 
 ## 1. Scope
 
