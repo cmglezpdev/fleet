@@ -1,6 +1,6 @@
 interface:
   display_name: 'Agent text audit'
-  short_description: 'Turn agent-facing prose into checks, then ablate what is left'
+  short_description: 'Cut agent text and comments, turn rules into checks, ablate the rest'
   default_prompt: 'Use $agent-text-audit to audit the agent-facing text in this repo.'
 policy:
   allow_implicit_invocation: false
