@@ -15,7 +15,7 @@ You orchestrate. Do not audit the files yourself. Read only what you need to che
 
 ## 1. Scope
 
-From the repo, run `node <folder of this file>/scope.mjs`. With no argument it covers what this branch changes against its PR's base, or against the default branch when it has no PR, including uncommitted files. Pass `all` or paths through when the user gave them. It prints the app folder, the UI folder, the theme CSS, the primitives, the notes file, the base commit, the files in blocks and the shadcn/ui catalogue. With `all` or paths the base is `none`, because the files are audited whole. If it stops with a message or finds no files, tell the user and stop.
+From the repo, run `node <folder of this file>/scope.mjs`. With no argument it covers what this branch changes against its PR's base, or against the default branch when it has no PR, including uncommitted files. Pass `all` or paths through when the user gave them. It prints the app folder, the UI folder, the theme CSS, the primitives, the notes file, the base commit, the files in blocks and the shadcn/ui catalogue. With `all` or paths the base is `none`, because the files are audited whole. If it stops with a message or finds no files, tell the user and stop. If it prints a warning, put it in the report.
 
 Read the notes file (`.agents/shadcn-audit.md`) if there is one: paths out of scope, what the project's lint already checks, the project's own drawing, the findings the user chose to keep, and how to take screenshots. Where it disagrees with this file, it wins. If it puts paths out of scope, run the script again with `--exclude <path>` for each.
 

@@ -2,7 +2,7 @@
 // Prints what one shadcn audit covers: the shadcn/ui catalogue, the project's folders, the base
 // commit and the files to review, split into blocks.
 // Usage: scope.mjs [all | <path>...] [--exclude <path>]...
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -50,11 +50,36 @@ const tracked = git('ls-files');
 const untracked = git('ls-files', '--others', '--exclude-standard');
 const files = [...new Set([...tracked, ...untracked])].filter((f) => existsSync(f));
 
-// A PR can target another branch than the default one, so its own base comes first.
+// A PR can target another branch than the default one, so its own base comes first. In a fork,
+// `origin` lacks that branch or has an old copy, so it is fetched from the repo the PR is in.
+function prBase() {
+  const pr = spawnSync('gh', ['pr', 'view', '--json', 'baseRefName,url'], { encoding: 'utf8' });
+  if (pr.status !== 0) {
+    if (!/no pull requests found|no git remotes/.test(pr.stderr ?? ''))
+      console.log('warning: gh could not check for a PR, so the base is the default branch.');
+    return undefined;
+  }
+  const { baseRefName, url } = JSON.parse(pr.stdout);
+  const repoUrl = url.replace(/\/pull\/\d+$/, '');
+  const repo = new URL(repoUrl).pathname.slice(1).toLowerCase();
+  // The user's own remote for that repo has the credentials that work.
+  const remote = git('config', '--get-regexp', '^remote\\..*\\.url$')
+    .map((line) => line.match(/^remote\.(.+)\.url (.+)$/))
+    .find((m) => m && new RegExp(`[:/]${repo}(\\.git)?/?$`).test(m[2].toLowerCase()))?.[1];
+  const source = remote ?? `${repoUrl}.git`;
+  const tip = git('ls-remote', source, `refs/heads/${baseRefName}`)[0]?.split('\t')[0];
+  if (tip) run('git', ['fetch', '--no-tags', source, `refs/heads/${baseRefName}`]);
+  const commit = tip && git('merge-base', 'HEAD', tip)[0];
+  return commit
+    ? { ref: `${repo}:${baseRefName}`, commit }
+    : fail(`Could not get the PR's base, ${baseRefName} in ${repoUrl}. Pass \`all\` or file paths.`);
+}
+
 function findBase() {
-  const pr = run('gh', ['pr', 'view', '--json', 'baseRefName', '--jq', '.baseRefName']);
+  const pr = prBase();
+  if (pr) return pr;
   const head = run('git', ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD']);
-  for (const ref of [pr && `origin/${pr}`, head, 'origin/main', 'origin/master', 'main', 'master']) {
+  for (const ref of [head, 'origin/main', 'origin/master', 'main', 'master']) {
     const commit = ref && git('merge-base', 'HEAD', ref)[0];
     if (commit) return { ref, commit };
   }
